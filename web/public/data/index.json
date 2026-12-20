@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T03:09:22.203Z",
+  "generatedAt": "2026-12-20T01:31:24.536Z",
   "issues": {
     "001": {
       "issueNumber": 1,
@@ -11,6 +11,87 @@
         "elem_mid",
         "high",
         "middle"
+      ]
+    },
+    "002": {
+      "issueNumber": 2,
+      "stageNumber": 1,
+      "stageTitle": "선사 시대",
+      "topic": "신석기 혁명과 빗살무늬 토기",
+      "levels": [
+        "elem_mid"
+      ]
+    },
+    "003": {
+      "issueNumber": 3,
+      "stageNumber": 1,
+      "stageTitle": "선사 시대",
+      "topic": "청동기 시대와 고인돌 사회",
+      "levels": [
+        "elem_mid"
+      ]
+    },
+    "004": {
+      "issueNumber": 4,
+      "stageNumber": 1,
+      "stageTitle": "선사 시대",
+      "topic": "우리나라 최초의 국가, 고조선과 8조법",
+      "levels": [
+        "elem_mid"
+      ]
+    },
+    "005": {
+      "issueNumber": 5,
+      "stageNumber": 1,
+      "stageTitle": "선사 시대",
+      "topic": "철기의 보급과 여러 나라의 성장",
+      "levels": [
+        "elem_mid"
+      ]
+    },
+    "006": {
+      "issueNumber": 6,
+      "stageNumber": 2,
+      "stageTitle": "삼국과 가야",
+      "topic": "고구려의 건국과 영토 확장",
+      "levels": [
+        "elem_mid"
+      ]
+    },
+    "007": {
+      "issueNumber": 7,
+      "stageNumber": 2,
+      "stageTitle": "삼국과 가야",
+      "topic": "백제의 건국과 한강 유역의 번영",
+      "levels": [
+        "elem_mid"
+      ]
+    },
+    "008": {
+      "issueNumber": 8,
+      "stageNumber": 2,
+      "stageTitle": "삼국과 가야",
+      "topic": "신라의 건국과 마립간 시대",
+      "levels": [
+        "elem_mid"
+      ]
+    },
+    "009": {
+      "issueNumber": 9,
+      "stageNumber": 2,
+      "stageTitle": "삼국과 가야",
+      "topic": "철의 왕국 가야 연맹과 대가야",
+      "levels": [
+        "elem_mid"
+      ]
+    },
+    "010": {
+      "issueNumber": 10,
+      "stageNumber": 2,
+      "stageTitle": "삼국과 가야",
+      "topic": "광개토 대왕과 장수왕, 고구려의 전성기",
+      "levels": [
+        "elem_mid"
       ]
     },
     "034": {

@@ -21,8 +21,8 @@
 ## 2. 확정 프로필 및 추후 입력 대기 항목 (Open Inputs)
 
 - [x] 아이 프로필 및 발행 주기 확정: **정은하(초4, `elem_mid`)**, **정유하(초3, `elem_mid`)** / **3일 간격 발행** (`config/profiles.local.json`에 비공개 저장)
-- [ ] 카카오 디벨로퍼스 앱 정보 (`KAKAO_REST_API_KEY`, 최초 OAuth 로그인 토큰)
-- [ ] 무료 정적 웹 배포 완료 (Vercel 또는 GitHub Pages 주소 확정)
+- [x] 카카오 디벨로퍼스 앱(`한국사 신문`, ID `1702368`) 생성, `talk_message` 권한 승인, `.env` 저장 및 **실제 카카오톡 발송 성공(`result_code: 0`)**
+- [x] 무료 정적 웹 배포 완료: `https://multuck.github.io/history-newspaper/` (GitHub Pages 자동 배포 활성화)
 
 ---
 
@@ -32,5 +32,5 @@
 - [x] **Phase 2**: 상세 기획 (`01-requirements`, `02-curriculum-71`, `03-difficulty-rubric`)
 - [x] **Phase 3**: 시스템 아키텍처·데이터 스키마·카톡 발송 설계 (`04-architecture`, `05-delivery-kakao`)
 - [x] **Phase 4**: 웹 신문/문제지 뷰어 + A4 3쪽 인쇄/PDF 렌더러 개발 & **제1호 프로토타입(4단계)** 완성
-- [x] **Phase 5**: 카카오톡 '나에게 보내기' 자동 발송 스크립트 & 스케줄러/배포 워크플로 구축 (사용자 카톡 키 입력 대기)
-- [ ] **Phase 6**: 2~71호 콘텐츠 순차 발행 및 실 카톡 연동 테스트
+- [x] **Phase 5**: 카카오톡 '나에게 보내기' 실연동(`result_code: 0`) + GitHub Actions 3일 자동 발송 스케줄 및 Secrets 5종 등록 완료
+- [x] **Phase 6 (1차 배치)**: **제1호~제10호(선사시대 ~ 고구려 전성기, 한 달 치)** `elem_mid` 전체 완성·배포 (이후 11~71호 순차 추가 예정)

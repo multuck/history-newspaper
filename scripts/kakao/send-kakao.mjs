@@ -79,10 +79,15 @@ loadEnv();
 
 const dryRun = process.argv.includes("--dry-run");
 const force = process.argv.includes("--force");
-const profilePath = fs.existsSync("config/profiles.local.json")
-  ? "config/profiles.local.json"
-  : "config/profiles.example.json";
-const profiles = JSON.parse(fs.readFileSync(profilePath, "utf8"));
+let profiles;
+if (process.env.KAKAO_PROFILES_JSON) {
+  profiles = JSON.parse(process.env.KAKAO_PROFILES_JSON);
+} else {
+  const profilePath = fs.existsSync("config/profiles.local.json")
+    ? "config/profiles.local.json"
+    : "config/profiles.example.json";
+  profiles = JSON.parse(fs.readFileSync(profilePath, "utf8"));
+}
 
 const baseUrl = (process.env.PUBLIC_BASE_URL || profiles.baseUrl || "https://example.vercel.app").replace(/\/$/, "");
 const overrideIssue = getArg("--issue");
