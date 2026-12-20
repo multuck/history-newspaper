@@ -1,0 +1,22 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+.vite/
+
+# Generated PDFs & local caches
+output/
+*.pdf
+.cache/
+
+# Secrets & local config (Kakao API keys, tokens, children's personal info)
+.env
+.env.*
+!.env.example
+config/profiles.local.json
+config/kakao.local.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

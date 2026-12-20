@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://history-newspaper.local/schemas/issue.schema.json",
+  "title": "Korean History Newspaper Issue & Worksheet",
+  "type": "object",
+  "required": ["meta", "page1", "page1_cont", "page2", "page3_quiz"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["issueNumber", "stageNumber", "stageTitle", "topic", "level", "curriculumRef"],
+      "properties": {
+        "issueNumber": { "type": "integer", "minimum": 1, "maximum": 71 },
+        "stageNumber": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "stageTitle": { "type": "string", "minLength": 2 },
+        "topic": { "type": "string", "minLength": 2 },
+        "level": {
+          "type": "string",
+          "enum": ["elem_mid", "elem_high", "middle", "high"]
+        },
+        "curriculumRef": { "type": "string" },
+        "readingMinutes": { "type": "integer", "minimum": 2, "maximum": 15 }
+      }
+    },
+    "page1": {
+      "type": "object",
+      "required": ["headline", "lead", "leftColumnParagraphs", "rightColumnParagraphs", "photos", "keyNumbers", "factVsInference"],
+      "properties": {
+        "headline": { "type": "string", "minLength": 5, "maxLength": 60 },
+        "lead": { "type": "string", "minLength": 20, "maxLength": 180 },
+        "leftColumnParagraphs": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 7,
+          "items": { "type": "string", "minLength": 40 }
+        },
+        "rightColumnParagraphs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 40 }
+        },
+        "photos": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["src", "alt", "caption", "credit", "license"],
+            "properties": {
+              "src": { "type": "string" },
+              "alt": { "type": "string" },
+              "caption": { "type": "string" },
+              "credit": { "type": "string" },
+              "license": { "type": "string" }
+            }
+          }
+        },
+        "keyNumbersTitle": { "type": "string" },
+        "keyNumbers": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "properties": {
+              "value": { "type": "string", "maxLength": 24 },
+              "label": { "type": "string", "maxLength": 40 }
+            }
+          }
+        },
+        "factVsInference": {
+          "type": "object",
+          "required": ["title", "leftTitle", "leftItems", "rightTitle", "rightItems"],
+          "properties": {
+            "title": { "type": "string" },
+            "leftTitle": { "type": "string" },
+            "leftItems": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } },
+            "rightTitle": { "type": "string" },
+            "rightItems": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } },
+            "footnote": { "type": "string" }
+          }
+        }
+      }
+    },
+    "page1_cont": {
+      "type": "object",
+      "required": ["kicker", "title", "sections", "vocabulary"],
+      "properties": {
+        "kicker": { "type": "string" },
+        "title": { "type": "string" },
+        "sections": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["subheading", "paragraphs"],
+            "properties": {
+              "subheading": { "type": "string" },
+              "paragraphs": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "items": { "type": "string", "minLength": 40 }
+              }
+            }
+          }
+        },
+        "vocabulary": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["word", "meaning"],
+            "properties": {
+              "word": { "type": "string" },
+              "hanja": { "type": "string" },
+              "meaning": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "page2": {
+      "type": "object",
+      "required": ["section04", "section05", "section06"],
+      "properties": {
+        "section04": {
+          "type": "object",
+          "required": ["title", "tag", "intro", "illustration", "features", "quote"],
+          "properties": {
+            "title": { "type": "string" },
+            "tag": { "type": "string" },
+            "intro": { "type": "string" },
+            "illustration": {
+              "type": "object",
+              "required": ["src", "alt", "caption", "credit"],
+              "properties": {
+                "src": { "type": "string" },
+                "alt": { "type": "string" },
+                "caption": { "type": "string" },
+                "credit": { "type": "string" },
+                "prompt": { "type": "string" }
+              }
+            },
+            "features": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "required": ["icon", "title", "body"],
+                "properties": {
+                  "icon": { "type": "string" },
+                  "title": { "type": "string" },
+                  "body": { "type": "string" }
+                }
+              }
+            },
+            "quote": {
+              "type": "object",
+              "required": ["text", "label"],
+              "properties": {
+                "text": { "type": "string" },
+                "label": { "type": "string" }
+              }
+            }
+          }
+        },
+        "section05": {
+          "type": "object",
+          "required": ["title", "tag", "intro", "people", "milestonesTitle", "milestones"],
+          "properties": {
+            "title": { "type": "string" },
+            "tag": { "type": "string" },
+            "intro": { "type": "string" },
+            "people": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["name", "summary"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "summary": { "type": "string" }
+                }
+              }
+            },
+            "milestonesTitle": { "type": "string" },
+            "milestones": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["year", "event"],
+                "properties": {
+                  "year": { "type": "string" },
+                  "event": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "section06": {
+          "type": "object",
+          "required": ["title", "tag", "timeline", "comparison", "processTitle", "processSteps"],
+          "properties": {
+            "title": { "type": "string" },
+            "tag": { "type": "string" },
+            "timeline": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["period", "title", "detail"],
+                "properties": {
+                  "period": { "type": "string" },
+                  "title": { "type": "string" },
+                  "detail": { "type": "string" }
+                }
+              }
+            },
+            "comparison": {
+              "type": "object",
+              "required": ["leftTitle", "leftItems", "rightTitle", "rightItems"],
+              "properties": {
+                "leftTitle": { "type": "string" },
+                "leftItems": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string" } },
+                "rightTitle": { "type": "string" },
+                "rightItems": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string" } }
+              }
+            },
+            "processTitle": { "type": "string" },
+            "processSteps": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["step", "title", "desc"],
+                "properties": {
+                  "step": { "type": "integer", "minimum": 1, "maximum": 4 },
+                  "title": { "type": "string" },
+                  "desc": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "page3_quiz": {
+      "type": "object",
+      "required": ["title", "subtitle", "questions"],
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "questions": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "prompt", "explanation"],
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "type": "string", "enum": ["mcq", "ox", "short", "essay"] },
+              "prompt": { "type": "string" },
+              "choices": { "type": "array", "items": { "type": "string" } },
+              "answer": {
+                "oneOf": [
+                  { "type": "integer" },
+                  { "type": "boolean" },
+                  { "type": "string" }
+                ]
+              },
+              "acceptableAnswers": { "type": "array", "items": { "type": "string" } },
+              "sampleAnswer": { "type": "string" },
+              "explanation": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

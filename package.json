@@ -1,0 +1,16 @@
+{
+  "name": "korean-history-newspaper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node harness/scripts/validate-issue.mjs --all",
+    "sync": "node harness/scripts/sync-content.mjs",
+    "dev": "npm --prefix web run dev",
+    "build": "npm run validate && npm run sync && npm --prefix web run build",
+    "preview": "npm --prefix web run preview",
+    "kakao:dry-run": "node scripts/kakao/send-kakao.mjs --dry-run",
+    "kakao:send": "node scripts/kakao/send-kakao.mjs",
+    "kakao:auth": "node scripts/kakao/oauth-helper.mjs"
+  }
+}

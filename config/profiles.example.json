@@ -1,0 +1,17 @@
+{
+  "baseUrl": "https://your-site.vercel.app",
+  "startDate": "2026-12-28",
+  "intervalDays": 3,
+  "children": [
+    {
+      "name": "아이1",
+      "grade": "초4",
+      "level": "elem_mid"
+    },
+    {
+      "name": "아이2",
+      "grade": "초3",
+      "level": "elem_mid"
+    }
+  ]
+}

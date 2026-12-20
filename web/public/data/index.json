@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-19T03:09:22.203Z",
+  "issues": {
+    "001": {
+      "issueNumber": 1,
+      "stageNumber": 1,
+      "stageTitle": "선사 시대",
+      "topic": "구석기 시대와 인류의 생활",
+      "levels": [
+        "elem_high",
+        "elem_mid",
+        "high",
+        "middle"
+      ]
+    },
+    "034": {
+      "issueNumber": 34,
+      "stageNumber": 5,
+      "stageTitle": "조선 전기",
+      "topic": "세종 대왕과 훈민정음 창제",
+      "levels": [
+        "elem_high",
+        "elem_mid",
+        "high",
+        "middle"
+      ]
+    }
+  }
+}

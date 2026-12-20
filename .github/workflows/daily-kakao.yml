@@ -1,0 +1,40 @@
+name: Send Daily History Newspaper via KakaoTalk
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "발행 호수 (예: 001)"
+        required: true
+        default: "001"
+      name:
+        description: "아이 이름 (예: 재이)"
+        required: true
+        default: "재이"
+      level:
+        description: "난이도 (elem_mid | elem_high | middle | high)"
+        required: true
+        default: "elem_mid"
+  # 추후 자동 발송을 켤 때 아래 주석을 해제하세요 (매일 오전 7:30 KST = 22:30 UTC)
+  # schedule:
+  #   - cron: "30 22 * * *"
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send KakaoTalk Memo
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          PUBLIC_BASE_URL: ${{ secrets.PUBLIC_BASE_URL }}
+        run: >
+          node scripts/kakao/send-kakao.mjs
+          --issue=${{ github.event.inputs.issue || '001' }}
+          --name=${{ github.event.inputs.name || '재이' }}
+          --level=${{ github.event.inputs.level || 'elem_mid' }}
