@@ -44,13 +44,13 @@ function diffDays(dateA, dateB) {
   return Math.floor((a - b) / msPerDay);
 }
 
-async function refreshAccessToken() {
+async function refreshAccessToken(refreshTokenOverride, fallbackAccessToken) {
   const restKey = process.env.KAKAO_REST_API_KEY;
-  const refreshToken = process.env.KAKAO_REFRESH_TOKEN;
+  const refreshToken = refreshTokenOverride || process.env.KAKAO_REFRESH_TOKEN;
   const clientSecret = process.env.KAKAO_CLIENT_SECRET || "";
 
   if (!restKey || !refreshToken) {
-    return process.env.KAKAO_ACCESS_TOKEN || null;
+    return fallbackAccessToken || null;
   }
 
   const body = new URLSearchParams({
@@ -70,7 +70,7 @@ async function refreshAccessToken() {
     throw new Error(`Kakao token refresh failed: ${JSON.stringify(json)}`);
   }
   if (json.refresh_token) {
-    console.warn("NOTICE: 새 KAKAO_REFRESH_TOKEN이 발급되었습니다. .env/Secrets를 갱신해 주세요.");
+    console.warn("NOTICE: 새 REFRESH_TOKEN이 발급되었습니다. .env/Secrets를 갱신해 주세요.");
   }
   return json.access_token;
 }
@@ -132,12 +132,16 @@ const targets =
       }));
 
 let accessToken = null;
+let wifeAccessToken = null;
 if (!dryRun) {
-  accessToken = await refreshAccessToken();
+  accessToken = await refreshAccessToken(process.env.KAKAO_REFRESH_TOKEN, process.env.KAKAO_ACCESS_TOKEN);
   if (!accessToken) {
     console.error("ERR: KAKAO_ACCESS_TOKEN 또는 KAKAO_REFRESH_TOKEN이 설정되지 않았습니다.");
     console.error("먼저 node scripts/kakao/oauth-helper.mjs 로 토큰을 발급받아 주세요.");
     process.exit(1);
+  }
+  if (process.env.KAKAO_WIFE_REFRESH_TOKEN) {
+    wifeAccessToken = await refreshAccessToken(process.env.KAKAO_WIFE_REFRESH_TOKEN, null);
   }
 }
 
@@ -195,6 +199,20 @@ for (const child of targets) {
     process.exit(1);
   }
   console.log(`SENT TO ME (${child.name}, 제${issue.meta.issueNumber}호):`, result);
+
+  // Send directly to wife's KakaoTalk ('나와의 채팅') if KAKAO_WIFE_REFRESH_TOKEN is configured
+  if (wifeAccessToken) {
+    const wRes = await fetch("https://kapi.kakao.com/v2/api/talk/memo/default/send", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${wifeAccessToken}`,
+        "Content-Type": "application/x-www-form-urlencoded;charset=utf-8"
+      },
+      body: new URLSearchParams({ template_object: JSON.stringify(templateObject) })
+    });
+    const wResult = await wRes.json();
+    console.log(`SENT TO WIFE (${child.name}, 제${issue.meta.issueNumber}호):`, wRes.ok ? wResult : `FAIL ${JSON.stringify(wResult)}`);
+  }
 
   // Also send to configured Kakao friends (e.g. "마누라") if friends scope & team consent are active
   const friendNames = Array.isArray(profiles.friendNames) ? profiles.friendNames : [];
