@@ -68,11 +68,14 @@ function parseQuery(): Pick<AppState, "issueId" | "level" | "childName" | "dateP
 }
 
 function syncUrl(state: AppState): void {
+  const currentParams = new URLSearchParams(window.location.search);
+  const kakaoCode = currentParams.get("code");
   const params = new URLSearchParams();
   params.set("issue", state.issueId);
   params.set("level", state.level);
   if (state.childName.trim()) params.set("name", state.childName.trim());
   if (state.dateParam) params.set("date", state.dateParam);
+  if (kakaoCode) params.set("code", kakaoCode);
   const nextUrl = `${window.location.pathname}?${params.toString()}`;
   window.history.replaceState({}, "", nextUrl);
 }
@@ -233,7 +236,26 @@ function render(): void {
       </main>`;
   }
 
-  app.innerHTML = `${renderToolbar()}${bodyHtml}${renderArchiveModal()}`;
+  const kakaoCode = new URLSearchParams(window.location.search).get("code");
+  const kakaoBannerHtml = kakaoCode
+    ? `
+      <div class="no-print" style="max-width:840px;margin:12px auto 0;padding:12px 16px;background:#ecfdf5;border:1.5px solid #15803d;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13px;">
+        <div><strong>카카오 동의 완료!</strong> 아래 버튼을 눌러 인증 코드를 복사해 전달해 주세요.</div>
+        <button type="button" class="btn-primary" id="copy-kakao-code-btn">인증 코드 복사</button>
+      </div>`
+    : "";
+
+  app.innerHTML = `${renderToolbar()}${kakaoBannerHtml}${bodyHtml}${renderArchiveModal()}`;
+  const copyCodeBtn = document.getElementById("copy-kakao-code-btn");
+  copyCodeBtn?.addEventListener("click", async () => {
+    if (!kakaoCode) return;
+    try {
+      await navigator.clipboard.writeText(kakaoCode);
+      copyCodeBtn.textContent = "코드 복사 완료!";
+    } catch {
+      window.prompt("아래 코드를 복사해 주세요:", kakaoCode);
+    }
+  });
   bindEvents();
 }
 
