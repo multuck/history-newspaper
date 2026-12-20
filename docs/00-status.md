@@ -32,5 +32,5 @@
 - [x] **Phase 2**: 상세 기획 (`01-requirements`, `02-curriculum-71`, `03-difficulty-rubric`)
 - [x] **Phase 3**: 시스템 아키텍처·데이터 스키마·카톡 발송 설계 (`04-architecture`, `05-delivery-kakao`)
 - [x] **Phase 4**: 웹 신문/문제지 뷰어 + A4 3쪽 인쇄/PDF 렌더러 개발 & **제1호 프로토타입(4단계)** 완성
-- [x] **Phase 5**: 카카오톡 '나에게 보내기' 실연동(`result_code: 0`) + GitHub Actions 3일 자동 발송 스케줄 및 Secrets 5종 등록 완료
-- [x] **Phase 6 (1차 배치)**: **제1호~제10호(선사시대 ~ 고구려 전성기, 한 달 치)** `elem_mid` 전체 완성·배포 (이후 11~71호 순차 추가 예정)
+- [x] **Phase 5**: 카카오톡 '나에게 보내기' + `친구에게 보내기(마누라)` 권한(`friends`) 및 GitHub Actions 3일 자동 발송 스케줄·Secrets 등록 완료
+- [x] **Phase 6**: **제1호~제71호 전권(선사시대 ~ 현대 대한민국, 약 7개월 치)** `elem_mid` 전체 완성·검증·라이브 배포 완료!

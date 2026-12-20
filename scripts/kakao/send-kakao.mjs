@@ -194,5 +194,39 @@ for (const child of targets) {
     console.error(`FAIL (${child.name}):`, result);
     process.exit(1);
   }
-  console.log(`SENT (${child.name}, 제${issue.meta.issueNumber}호):`, result);
+  console.log(`SENT TO ME (${child.name}, 제${issue.meta.issueNumber}호):`, result);
+
+  // Also send to configured Kakao friends (e.g. "마누라") if friends scope & team consent are active
+  const friendNames = Array.isArray(profiles.friendNames) ? profiles.friendNames : [];
+  if (friendNames.length > 0) {
+    const fRes = await fetch("https://kapi.kakao.com/v1/api/talk/friends?limit=100", {
+      headers: { Authorization: `Bearer ${accessToken}` }
+    });
+    const fJson = await fRes.json();
+    if (fRes.ok && Array.isArray(fJson.elements)) {
+      const matched = fJson.elements.filter((el) =>
+        friendNames.some((fn) => (el.profile_nickname || "").includes(fn))
+      );
+      if (matched.length > 0) {
+        const uuids = matched.map((m) => m.uuid);
+        const sendF = await fetch("https://kapi.kakao.com/v1/api/talk/friends/message/default/send", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/x-www-form-urlencoded;charset=utf-8"
+          },
+          body: new URLSearchParams({
+            receiver_uuids: JSON.stringify(uuids),
+            template_object: JSON.stringify(templateObject)
+          })
+        });
+        const sendFJson = await sendF.json();
+        console.log(`SENT TO FRIENDS (${matched.map((m) => m.profile_nickname).join(",")}, ${child.name}):`, sendF.ok ? sendFJson : `FAIL ${JSON.stringify(sendFJson)}`);
+      } else {
+        console.log(`INFO: 친구목록에서 [${friendNames.join(", ")}] 미발견 (카카오디벨로퍼스 팀 멤버 초대 및 친구 동의 완료 시 자동 발송됩니다).`);
+      }
+    } else {
+      console.log(`INFO: 친구목록 조회 보류 (${fJson.msg || fRes.status})`);
+    }
+  }
 }
